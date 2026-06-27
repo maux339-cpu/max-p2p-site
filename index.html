@@ -1,0 +1,1240 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAX.P2P | Mesa Privada Cripto</title>
+  <meta name="description" content="MAX.P2P: compra e venda P2P de USDT, BTC, XMR, SOL e outros criptoativos com liquidez em reais, cotacao ao vivo e atendimento reservado." />
+  <style>
+    :root {
+      --bg: #000;
+      --panel: #030303;
+      --panel-2: #070807;
+      --text: #f7f9f4;
+      --muted: #a4aca4;
+      --soft: #d6ddd5;
+      --line: rgba(255,255,255,.12);
+      --usdt: #26a17b;
+      --usdt-hot: #35f0ad;
+      --btc: #f7931a;
+      --xmr: #ff6600;
+      --sol-a: #00ffa3;
+      --sol-b: #dc1fff;
+      --eth: #8aa8ff;
+      --trx: #ff3f5f;
+      --gold: #ffd36a;
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #000;
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background:
+        radial-gradient(circle at 70% 18%, rgba(38,161,123,.18), transparent 27%),
+        radial-gradient(circle at 84% 62%, rgba(247,147,26,.14), transparent 25%),
+        radial-gradient(circle at 18% 72%, rgba(220,31,255,.10), transparent 25%),
+        #000;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(180deg, #000 0%, #000 34%, transparent 88%);
+    }
+
+    .scan {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .08;
+      background: repeating-linear-gradient(0deg, rgba(255,255,255,.08) 0 1px, transparent 1px 8px);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1240px, calc(100% - 40px)); margin: 0 auto; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background: rgba(0,0,0,.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 950;
+      min-width: 0;
+    }
+
+    .mark {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius);
+      display: grid;
+      place-items: center;
+      color: var(--usdt-hot);
+      background: linear-gradient(135deg, #04120e, #052b22);
+      border: 1px solid rgba(53,240,173,.48);
+      box-shadow: 0 0 34px rgba(38,161,123,.28);
+      flex: 0 0 auto;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .menu a:hover { color: #fff; }
+
+    .btn {
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 20px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(53,240,173,.52);
+      color: #00140d;
+      background: linear-gradient(135deg, var(--usdt-hot), #9effc8);
+      box-shadow: 0 18px 55px rgba(38,161,123,.30);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .btn.secondary {
+      color: #fff;
+      background: #050505;
+      border-color: rgba(255,255,255,.16);
+      box-shadow: none;
+    }
+
+    .hero {
+      min-height: calc(100vh - 78px);
+      display: grid;
+      align-items: center;
+      padding: 72px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 58px;
+      align-items: center;
+    }
+
+    .tag {
+      width: fit-content;
+      max-width: 100%;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--usdt-hot);
+      border: 1px solid rgba(53,240,173,.35);
+      background: rgba(38,161,123,.10);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 24px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--usdt-hot);
+      box-shadow: 0 0 22px var(--usdt-hot);
+      flex: 0 0 auto;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(58px, 8vw, 118px);
+      line-height: .86;
+      letter-spacing: 0;
+    }
+
+    .title {
+      display: block;
+      color: transparent;
+      background: linear-gradient(112deg, #fff 0%, var(--usdt-hot) 33%, var(--gold) 68%, #fff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: drop-shadow(0 0 32px rgba(38,161,123,.30));
+    }
+
+    .headline {
+      margin: 20px 0 0;
+      font-size: clamp(28px, 3.8vw, 54px);
+      line-height: 1.02;
+      color: #fff;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 22px 0 0;
+      color: #cbd2ca;
+      font-size: 19px;
+      line-height: 1.65;
+    }
+
+    .lead b { color: #fff; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .market-row {
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      gap: 12px;
+      margin-top: 28px;
+      max-width: 840px;
+    }
+
+    .rate-card,
+    .liquidity-card,
+    .mini-card {
+      border: 1px solid rgba(255,255,255,.10);
+      background: var(--panel);
+      border-radius: var(--radius);
+    }
+
+    .rate-card {
+      position: relative;
+      overflow: hidden;
+      border-color: rgba(53,240,173,.34);
+      background: linear-gradient(180deg, #06110d, #020302);
+      padding: 18px;
+      box-shadow: 0 0 38px rgba(38,161,123,.13);
+    }
+
+    .rate-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -20% -60% -20%;
+      height: 130px;
+      background: radial-gradient(circle, rgba(53,240,173,.13), transparent 62%);
+    }
+
+    .rate-kicker {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--usdt-hot);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .live {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .live i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--usdt-hot);
+      box-shadow: 0 0 18px var(--usdt-hot);
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      50% { opacity: .45; transform: scale(.82); }
+    }
+
+    .rate-value {
+      position: relative;
+      z-index: 1;
+      margin-top: 12px;
+      color: #fff;
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 950;
+    }
+
+    .rate-meta {
+      position: relative;
+      z-index: 1;
+      color: #9fa79f;
+      font-size: 13px;
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+
+    .rate-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .mini-rate {
+      border: 1px solid rgba(255,255,255,.08);
+      background: #020202;
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+
+    .mini-rate span {
+      display: block;
+      color: #8f978f;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .mini-rate b { font-size: 18px; }
+    .up { color: var(--usdt-hot); }
+    .down { color: #ff6b6b; }
+
+    .liquidity-card {
+      border-color: rgba(247,147,26,.32);
+      padding: 18px;
+      box-shadow: 0 0 38px rgba(247,147,26,.10);
+    }
+
+    .liquidity-card strong {
+      display: block;
+      color: #fff;
+      font-size: 24px;
+      line-height: 1.08;
+    }
+
+    .liquidity-card p {
+      margin: 12px 0 0;
+      color: #cbd2ca;
+      font-size: 14px;
+      line-height: 1.48;
+    }
+
+    .xmr-feature {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 18px;
+      align-items: center;
+      margin-top: 18px;
+      border: 1px solid rgba(255,102,0,.48);
+      background: linear-gradient(135deg, #110602, #030303);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 0 52px rgba(255,102,0,.13);
+    }
+
+    .xmr-feature svg {
+      width: 84px;
+      height: 84px;
+      filter: drop-shadow(0 0 26px var(--xmr));
+    }
+
+    .xmr-feature strong {
+      display: block;
+      color: #ff9b45;
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .xmr-feature span {
+      display: block;
+      color: #d3d8d0;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .quick {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 24px;
+      max-width: 840px;
+    }
+
+    .quick div {
+      border: 1px solid rgba(255,255,255,.08);
+      background: var(--panel);
+      border-radius: var(--radius);
+      padding: 15px;
+    }
+
+    .quick b {
+      display: block;
+      color: #fff;
+      font-size: 17px;
+      margin-bottom: 5px;
+    }
+
+    .quick span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .visual {
+      position: relative;
+      min-height: 720px;
+      display: grid;
+      place-items: center;
+    }
+
+    .visual-shell {
+      width: min(670px, 100%);
+      display: grid;
+      grid-template-columns: 1fr 1.08fr 1fr;
+      grid-template-rows: auto auto auto;
+      gap: 18px;
+      align-items: center;
+      position: relative;
+    }
+
+    .visual-shell::before {
+      content: "";
+      position: absolute;
+      inset: -42px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, transparent 0 31%, rgba(38,161,123,.18) 32%, transparent 34%),
+        conic-gradient(from 120deg, rgba(38,161,123,.22), transparent 17%, rgba(247,147,26,.25), transparent 43%, rgba(220,31,255,.20), transparent 68%, rgba(38,161,123,.18));
+      filter: drop-shadow(0 0 80px rgba(38,161,123,.16));
+      animation: slowSpin 28s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes slowSpin { to { transform: rotate(360deg); } }
+
+    .coin-card {
+      min-height: 180px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, #050505, #020202);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      text-align: center;
+      box-shadow: 0 26px 80px rgba(0,0,0,.72);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .coin-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -35% -55% -35%;
+      height: 120px;
+      background: radial-gradient(circle, rgba(255,255,255,.12), transparent 64%);
+    }
+
+    .coin-card svg {
+      width: 96px;
+      height: 96px;
+      position: relative;
+      z-index: 1;
+      animation: coinFloat 3.8s ease-in-out infinite;
+    }
+
+    @keyframes coinFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.035); }
+    }
+
+    .coin-card strong {
+      position: relative;
+      z-index: 1;
+      display: block;
+      color: #fff;
+      margin-top: 12px;
+      font-size: 17px;
+    }
+
+    .coin-card span {
+      position: relative;
+      z-index: 1;
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .coin-usdt { border-color: rgba(53,240,173,.45); box-shadow: 0 0 70px rgba(38,161,123,.25), 0 26px 80px rgba(0,0,0,.72); }
+    .coin-btc { border-color: rgba(247,147,26,.55); box-shadow: 0 0 86px rgba(247,147,26,.30), 0 26px 80px rgba(0,0,0,.72); }
+    .coin-xmr { border-color: rgba(255,102,0,.70); box-shadow: 0 0 98px rgba(255,102,0,.34), 0 26px 80px rgba(0,0,0,.72); }
+    .coin-sol { border-color: rgba(220,31,255,.52); box-shadow: 0 0 80px rgba(220,31,255,.25), 0 26px 80px rgba(0,0,0,.72); }
+
+    .coin-xmr svg { width: 112px; height: 112px; filter: drop-shadow(0 0 28px var(--xmr)); }
+    .coin-sol svg { filter: drop-shadow(0 0 24px var(--sol-b)) drop-shadow(0 0 14px var(--sol-a)); }
+    .coin-btc svg { filter: drop-shadow(0 0 28px var(--btc)); }
+    .coin-usdt svg { filter: drop-shadow(0 0 22px var(--usdt-hot)); }
+
+    .center-core {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      min-height: 310px;
+      border: 1px solid rgba(53,240,173,.52);
+      background: linear-gradient(180deg, #07110e, #020302);
+      border-radius: 12px;
+      padding: 24px;
+      display: grid;
+      align-content: center;
+      text-align: center;
+      box-shadow: 0 0 42px rgba(38,161,123,.30), 0 0 110px rgba(38,161,123,.16), 0 36px 130px rgba(0,0,0,.90);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .center-core::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      background: linear-gradient(135deg, rgba(53,240,173,.45), transparent 30%, rgba(247,147,26,.45) 54%, transparent 78%, rgba(53,240,173,.45));
+      filter: blur(18px);
+      opacity: .35;
+    }
+
+    .center-core > * { position: relative; z-index: 1; }
+    .core-title {
+      color: #fff;
+      font-size: 86px;
+      line-height: .82;
+      font-weight: 950;
+      text-shadow: 0 0 34px rgba(53,240,173,.50);
+    }
+
+    .core-sub {
+      margin-top: 12px;
+      color: var(--usdt-hot);
+      font-size: 13px;
+      font-weight: 950;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .core-flow {
+      display: grid;
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      color: #d9dfd8;
+      font-size: 14px;
+    }
+
+    .core-flow b { color: #fff; }
+
+    .read-note {
+      grid-column: 1 / -1;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(3,3,3,.94);
+      border-radius: var(--radius);
+      padding: 16px;
+      color: #cbd2ca;
+      font-size: 14px;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 22px 70px rgba(0,0,0,.72);
+    }
+
+    .read-note b { color: #fff; }
+
+    section {
+      padding: 92px 0;
+      border-top: 1px solid var(--line);
+      background: #000;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 34px;
+      margin-bottom: 30px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(32px, 4vw, 54px);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      max-width: 600px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.66;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .panel,
+    .asset,
+    .cred-card,
+    .quote {
+      border: 1px solid rgba(255,255,255,.10);
+      background: var(--panel);
+      border-radius: var(--radius);
+    }
+
+    .panel {
+      padding: 28px;
+      min-height: 260px;
+    }
+
+    .panel h3 {
+      margin: 0 0 12px;
+      color: #fff;
+      font-size: 29px;
+    }
+
+    .panel p {
+      margin: 0;
+      color: #cbd2ca;
+      line-height: 1.64;
+    }
+
+    .panel.gold {
+      border-color: rgba(247,147,26,.36);
+      background: linear-gradient(180deg, #080603, #030303);
+    }
+
+    .panel.gold h3 { color: var(--gold); }
+
+    .assets {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+
+    .asset {
+      position: relative;
+      overflow: hidden;
+      padding: 18px;
+      min-height: 172px;
+      transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+    }
+
+    .asset:hover { transform: translateY(-3px); }
+
+    .asset::after {
+      content: "";
+      position: absolute;
+      inset: auto -38% -55% -38%;
+      height: 130px;
+      background: radial-gradient(circle, rgba(255,255,255,.10), transparent 62%);
+    }
+
+    .asset svg {
+      width: 72px;
+      height: 72px;
+      position: relative;
+      z-index: 1;
+      animation: coinFloat 3.8s ease-in-out infinite;
+    }
+
+    .asset h3 {
+      position: relative;
+      z-index: 1;
+      margin: 12px 0 8px;
+      color: #fff;
+      font-size: 18px;
+    }
+
+    .asset p {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .asset.usdt { border-color: rgba(38,161,123,.45); box-shadow: 0 0 38px rgba(38,161,123,.14); }
+    .asset.btc { border-color: rgba(247,147,26,.42); box-shadow: 0 0 38px rgba(247,147,26,.14); }
+    .asset.xmr { grid-column: span 2; border-color: rgba(255,102,0,.65); background: linear-gradient(180deg, #100602, #030303); box-shadow: 0 0 70px rgba(255,102,0,.18); }
+    .asset.xmr svg { width: 88px; height: 88px; filter: drop-shadow(0 0 28px var(--xmr)); }
+    .asset.xmr h3 { color: #ff9b45; font-size: 24px; }
+    .asset.sol { border-color: rgba(220,31,255,.42); background: linear-gradient(180deg, #08030f, #030303); box-shadow: 0 0 54px rgba(143,108,255,.16); }
+    .asset.eth { border-color: rgba(138,168,255,.34); }
+    .asset.trx { border-color: rgba(255,63,95,.34); }
+
+    .cred {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .cred-card {
+      min-height: 190px;
+      padding: 24px;
+    }
+
+    .cred-card strong {
+      display: block;
+      color: #fff;
+      font-size: 34px;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .cred-card:nth-child(1) { border-color: rgba(53,240,173,.36); }
+    .cred-card:nth-child(1) strong { color: var(--usdt-hot); }
+    .cred-card:nth-child(2) { border-color: rgba(247,147,26,.36); }
+    .cred-card:nth-child(2) strong { color: var(--btc); }
+    .cred-card p {
+      margin: 0;
+      color: #cbd2ca;
+      line-height: 1.55;
+    }
+
+    .manifesto-wrap {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, #050505, #010101);
+      border-radius: var(--radius);
+      padding: clamp(28px, 5vw, 58px);
+      box-shadow: 0 0 70px rgba(38,161,123,.10);
+    }
+
+    .manifesto-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(53,240,173,.10), transparent 28%),
+        radial-gradient(circle at 80% 75%, rgba(247,147,26,.12), transparent 28%);
+      pointer-events: none;
+    }
+
+    .manifesto-wrap > * { position: relative; z-index: 1; }
+
+    .manifesto-lead {
+      max-width: 980px;
+      margin: 22px 0 0;
+      color: #d7ded6;
+      font-size: 19px;
+      line-height: 1.68;
+    }
+
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .manifesto-card {
+      border: 1px solid rgba(255,255,255,.10);
+      background: #030303;
+      border-radius: var(--radius);
+      padding: 22px;
+      min-height: 190px;
+    }
+
+    .manifesto-card strong {
+      display: block;
+      color: #fff;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .manifesto-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+
+    .note {
+      margin-top: 20px;
+      color: #858b85;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .quote-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .quote {
+      position: relative;
+      overflow: hidden;
+      min-height: 250px;
+      padding: 24px;
+    }
+
+    .quote::before {
+      content: "";
+      position: absolute;
+      inset: -1px auto auto -1px;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(var(--usdt-hot), var(--btc));
+    }
+
+    .quote small {
+      display: inline-flex;
+      margin-bottom: 16px;
+      color: var(--usdt-hot);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 11px;
+    }
+
+    .quote p {
+      margin: 0 0 22px;
+      color: #d1d8d0;
+      line-height: 1.62;
+      font-size: 16px;
+    }
+
+    .quote b { display: block; color: #fff; }
+    .quote span {
+      display: block;
+      color: #858b85;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .cta {
+      border: 1px solid rgba(38,161,123,.34);
+      background: var(--panel);
+      border-radius: var(--radius);
+      padding: clamp(30px, 5vw, 58px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      box-shadow: 0 0 60px rgba(38,161,123,.11);
+    }
+
+    .cta p {
+      max-width: 760px;
+      margin: 16px 0 0;
+      color: #cbd2ca;
+      line-height: 1.66;
+    }
+
+    .fine {
+      color: #858b85 !important;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    footer {
+      padding: 34px 0;
+      border-top: 1px solid var(--line);
+      color: #858b85;
+      font-size: 14px;
+      background: #000;
+    }
+
+    .svg-circuit { stroke-dasharray: 9 12; animation: dash 5.5s linear infinite; }
+    @keyframes dash { to { stroke-dashoffset: -180; } }
+
+    @media (max-width: 1050px) {
+      .menu { display: none; }
+      .hero-grid,
+      .market-row,
+      .two-col { grid-template-columns: 1fr; }
+      .quick,
+      .assets,
+      .cred,
+      .manifesto-grid,
+      .quote-grid { grid-template-columns: 1fr; }
+      .visual { min-height: auto; margin-top: 34px; }
+      .visual-shell {
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+      }
+      .center-core {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        min-height: 250px;
+      }
+      .read-note { grid-column: 1 / -1; }
+      .asset.xmr { grid-column: auto; }
+      .section-head,
+      .cta { display: block; }
+      .cta .btn { margin-top: 24px; }
+    }
+
+    @media (max-width: 650px) {
+      .wrap { width: calc(100% - 28px); }
+      .nav { height: 72px; }
+      h1 { font-size: 52px; }
+      .headline { font-size: 30px; }
+      .actions .btn { width: 100%; }
+      .rate-value { font-size: 30px; }
+      .quick,
+      .rate-grid,
+      .visual-shell { grid-template-columns: 1fr; }
+      .coin-card { min-height: 160px; }
+      .coin-card svg { width: 86px; height: 86px; }
+      .coin-xmr svg { width: 96px; height: 96px; }
+      .core-title { font-size: 58px; }
+      .xmr-feature { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scan"></div>
+
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="#">
+        <span class="mark">M</span>
+        <span>MAX.P2P<small>Private Crypto Desk</small></span>
+      </a>
+      <nav class="menu" aria-label="Navegacao">
+        <a href="#como">Como funciona</a>
+        <a href="#ativos">Ativos</a>
+        <a href="#credibilidade">Credibilidade</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="btn" href="https://wa.me/5511926757765" target="_blank" rel="noopener">Chamar no privado</a>
+    </header>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="tag"><span class="dot"></span> Mesa P2P privada com dolar em tempo real</div>
+          <h1><span class="title">MAX.P2P</span></h1>
+          <h2 class="headline">Liquidez em reais para quem opera com discricao.</h2>
+          <p class="lead">
+            Compra e venda de <b>USDT, BTC, XMR, SOL</b> e outros criptoativos com atendimento reservado,
+            cotacao direta e liquidacao assistida. Uma mesa privada para quem precisa entrar ou sair de cripto
+            com clareza, velocidade e controle.
+          </p>
+
+          <div class="actions">
+            <a class="btn" href="https://wa.me/5511926757765" target="_blank" rel="noopener">Pedir cotacao privada</a>
+            <a class="btn secondary" href="#como">Entender o P2P</a>
+          </div>
+
+          <div class="market-row">
+            <div class="rate-card">
+              <div class="rate-kicker"><span>USD/BRL ao vivo</span><span class="live"><i></i>online</span></div>
+              <div class="rate-value" id="usdBid">Carregando...</div>
+              <div class="rate-meta" id="usdMeta">Atualizando cotacao do dolar comercial</div>
+              <div class="rate-grid">
+                <div class="mini-rate"><span>Venda</span><b id="usdAsk">--</b></div>
+                <div class="mini-rate"><span>Variacao</span><b id="usdPct">--</b></div>
+              </div>
+            </div>
+            <div class="liquidity-card">
+              <strong>Liquidez em reais, com operacao reservada.</strong>
+              <p>Entrada e saida em BRL para quem opera valores relevantes e quer negociar USDT, BTC ou outros ativos sem exposicao desnecessaria.</p>
+            </div>
+          </div>
+
+          <div class="xmr-feature">
+            <svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="116" fill="#ff6600"/><path d="M31 128a97 97 0 0 0 194 0v48h-47v-61l-50 50-50-50v61H31z" fill="#4c4c4c"/><path d="M64 176V78h38l26 27 26-27h38v98h-31v-58l-33 33-33-33v58z" fill="#fff"/><path d="M31 176h47v-61l50 50 50-50v61h47a116 116 0 0 1-194 0z" fill="#4c4c4c" opacity=".95"/></svg>
+            <div>
+              <strong>XMR / Monero em destaque</strong>
+              <span>Operacoes sob consulta para quem prioriza privacidade, liquidez e exposicao reduzida na negociacao P2P.</span>
+            </div>
+          </div>
+
+          <div class="quick">
+            <div><b>Comprar cripto</b><span>Pague em reais e receba na sua carteira.</span></div>
+            <div><b>Vender cripto</b><span>Envie o ativo e liquide em reais.</span></div>
+            <div><b>Operacao assistida</b><span>Rede, endereco e valor conferidos.</span></div>
+          </div>
+        </div>
+
+        <div class="visual" aria-label="Diagrama P2P com ativos cripto">
+          <div class="visual-shell">
+            <div class="coin-card coin-btc">
+              <svg viewBox="0 0 256 256" aria-hidden="true"><defs><radialGradient id="btcGlow" cx="35%" cy="25%" r="75%"><stop offset="0" stop-color="#fff0bd"/><stop offset=".34" stop-color="#f7931a"/><stop offset="1" stop-color="#7a3600"/></radialGradient></defs><circle cx="128" cy="128" r="116" fill="url(#btcGlow)"/><path class="svg-circuit" d="M38 128h38M180 128h38M128 38v36M128 182v36M61 73l28 28M195 73l-28 28M61 183l28-28M195 183l-28-28" stroke="#fff7" stroke-width="5" stroke-linecap="round" fill="none"/><path fill="#fff" d="M168 111c3-21-13-32-35-39l7-28-17-4-7 27-14-3 7-28-17-4-7 28-34-8-5 19s13 3 13 3c7 2 8 7 8 11l-8 33 2 1-2-1-12 47c-1 4-4 10-14 8 0 0-13-3-13-3l-9 21 34 8-7 28 17 4 7-28 14 3-7 28 17 4 7-28c29 6 51 4 60-23 7-21-1-34-16-42 11-2 20-10 23-26zm-41 58c-5 21-40 10-52 7l9-37c12 3 48 9 43 30zm5-59c-5 19-34 9-44 7l8-34c10 3 41 8 36 27z"/></svg>
+              <strong>BTC</strong><span>Bitcoin</span>
+            </div>
+
+            <div class="center-core">
+              <div class="core-title">P2P</div>
+              <div class="core-sub">mesa privada</div>
+              <div class="core-flow">
+                <div><b>BRL</b> ⇄ <b>CRIPTO</b></div>
+                <div>Pix, especie ou condicao combinada</div>
+                <div>USDT · BTC · XMR · SOL</div>
+              </div>
+            </div>
+
+            <div class="coin-card coin-usdt">
+              <svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="116" fill="#26a17b"/><path fill="#fff" d="M68 70h120v29h-45v19c34 2 59 9 59 18s-25 16-59 18v61h-31v-61c-34-2-58-9-58-18s24-16 58-18V99H68V70zm60 60c-32 0-58 5-58 12s26 12 58 12 58-5 58-12-26-12-58-12zm0 7c22 0 40 2 40 5s-18 5-40 5-40-2-40-5 18-5 40-5z"/></svg>
+              <strong>USDT</strong><span>Tether</span>
+            </div>
+
+            <div class="coin-card coin-xmr">
+              <svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="116" fill="#ff6600"/><path d="M31 128a97 97 0 0 0 194 0v48h-47v-61l-50 50-50-50v61H31z" fill="#4c4c4c"/><path d="M64 176V78h38l26 27 26-27h38v98h-31v-58l-33 33-33-33v58z" fill="#fff"/><path d="M31 176h47v-61l50 50 50-50v61h47a116 116 0 0 1-194 0z" fill="#4c4c4c" opacity=".95"/></svg>
+              <strong>XMR</strong><span>Monero</span>
+            </div>
+
+            <div class="coin-card coin-sol">
+              <svg viewBox="0 0 256 256" aria-hidden="true"><defs><linearGradient id="solHero" x1="42" y1="32" x2="214" y2="224" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00ffa3"/><stop offset=".5" stop-color="#dc1fff"/><stop offset="1" stop-color="#03e1ff"/></linearGradient></defs><circle cx="128" cy="128" r="116" fill="#050505" stroke="#ffffff20" stroke-width="3"/><path d="M74 72h125c5 0 8 6 4 10l-24 25a14 14 0 0 1-10 4H44c-5 0-8-6-4-10l24-25a14 14 0 0 1 10-4z" fill="url(#solHero)"/><path d="M74 111h125c5 0 8 6 4 10l-24 25a14 14 0 0 1-10 4H44c-5 0-8-6-4-10l24-25a14 14 0 0 1 10-4z" fill="url(#solHero)" opacity=".92"/><path d="M74 150h125c5 0 8 6 4 10l-24 25a14 14 0 0 1-10 4H44c-5 0-8-6-4-10l24-25a14 14 0 0 1 10-4z" fill="url(#solHero)"/></svg>
+              <strong>SOL</strong><span>Solana</span>
+            </div>
+
+            <div class="read-note"><b>Leitura rapida:</b> a mesa conecta liquidez em reais com envio de cripto na carteira correta, com cotacao e conferencia antes da liquidacao.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="como">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Operacao simples, privada e acompanhada do inicio ao fim.</h2>
+          <p>Voce negocia diretamente com a mesa, recebe uma cotacao objetiva e confirma todos os dados antes de qualquer movimentacao.</p>
+        </div>
+        <div class="two-col">
+          <div class="panel">
+            <h3>Se quer comprar</h3>
+            <p>Informe o ativo desejado, o valor aproximado, a rede de recebimento e a forma de pagamento. A MAX.P2P retorna com cotacao, prazo e condicoes. Apos a confirmacao, o criptoativo e enviado para a carteira indicada, com acompanhamento ate a liquidacao.</p>
+          </div>
+          <div class="panel">
+            <h3>Se quer vender</h3>
+            <p>Informe qual ativo deseja vender, a rede utilizada e o valor aproximado da operacao. A MAX.P2P apresenta a cotacao e os dados necessarios para liquidacao. Apos a conferencia do recebimento, o pagamento e realizado conforme o combinado.</p>
+          </div>
+          <div class="panel gold">
+            <h3>Liquidez em reais</h3>
+            <p>Para quem opera com discricao, a mesa organiza entrada e saida em BRL com comunicacao direta, validacao dos dados e liquidacao conforme a janela combinada.</p>
+          </div>
+          <div class="panel">
+            <h3>Cotacao vinculada ao mercado</h3>
+            <p>O dolar comercial aparece em tempo real no site para dar referencia imediata a operacoes em USDT e outros ativos dolarizados.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ativos">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Liquidez para os principais ativos do mercado.</h2>
+          <p>Operacoes sob consulta com ativos de alta demanda, redes populares e opcoes voltadas para reserva, estabilidade, velocidade e privacidade.</p>
+        </div>
+        <div class="assets">
+          <div class="asset usdt">
+            <svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="116" fill="#26a17b"/><path fill="#fff" d="M68 70h120v29h-45v19c34 2 59 9 59 18s-25 16-59 18v61h-31v-61c-34-2-58-9-58-18s24-16 58-18V99H68V70zm60 60c-32 0-58 5-58 12s26 12 58 12 58-5 58-12-26-12-58-12z"/></svg>
+            <h3>USDT / Tether</h3>
+            <p>Stablecoin para reserva, liquidez e movimentacao rapida.</p>
+          </div>
+          <div class="asset btc">
+            <svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="116" fill="#f7931a"/><path class="svg-circuit" d="M38 128h38M180 128h38M128 38v36M128 182v36" stroke="#fff7" stroke-width="5" stroke-linecap="round" fill="none"/><path fill="#fff" d="M168 111c3-21-13-32-35-39l7-28-17-4-7 27-14-3 7-28-17-4-7 28-34-8-5 19s13 3 13 3c7 2 8 7 8 11l-8 33 2 1-2-1-12 47c-1 4-4 10-14 8 0 0-13-3-13-3l-9 21 34 8-7 28 17 4 7-28 14 3-7 28 17 4 7-28c29 6 51 4 60-23 7-21-1-34-16-42 11-2 20-10 23-26zm-41 58c-5 21-40 10-52 7l9-37c12 3 48 9 43 30zm5-59c-5 19-34 9-44 7l8-34c10 3 41 8 36 27z"/></svg>
+            <h3>BTC / Bitcoin</h3>
+            <p>Reserva digital, liquidez global e referencia principal do mercado.</p>
+          </div>
+          <div class="asset xmr">
+            <svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="116" fill="#ff6600"/><path d="M31 128a97 97 0 0 0 194 0v48h-47v-61l-50 50-50-50v61H31z" fill="#4c4c4c"/><path d="M64 176V78h38l26 27 26-27h38v98h-31v-58l-33 33-33-33v58z" fill="#fff"/><path d="M31 176h47v-61l50 50 50-50v61h47a116 116 0 0 1-194 0z" fill="#4c4c4c" opacity=".95"/></svg>
+            <h3>XMR / Monero</h3>
+            <p>Criptoativo voltado a privacidade, com operacao sob consulta para quem busca discricao e liquidez reservada.</p>
+          </div>
+          <div class="asset sol">
+            <svg viewBox="0 0 256 256" aria-hidden="true"><defs><linearGradient id="solAsset" x1="42" y1="32" x2="214" y2="224" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00ffa3"/><stop offset=".5" stop-color="#dc1fff"/><stop offset="1" stop-color="#03e1ff"/></linearGradient></defs><circle cx="128" cy="128" r="116" fill="#050505" stroke="#ffffff20" stroke-width="3"/><path d="M74 72h125c5 0 8 6 4 10l-24 25a14 14 0 0 1-10 4H44c-5 0-8-6-4-10l24-25a14 14 0 0 1 10-4z" fill="url(#solAsset)"/><path d="M74 111h125c5 0 8 6 4 10l-24 25a14 14 0 0 1-10 4H44c-5 0-8-6-4-10l24-25a14 14 0 0 1 10-4z" fill="url(#solAsset)" opacity=".92"/><path d="M74 150h125c5 0 8 6 4 10l-24 25a14 14 0 0 1-10 4H44c-5 0-8-6-4-10l24-25a14 14 0 0 1 10-4z" fill="url(#solAsset)"/></svg>
+            <h3>SOL / Solana</h3>
+            <p>Rede veloz para operacoes com ativos liquidos e confirmacao rapida.</p>
+          </div>
+          <div class="asset eth">
+            <svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="116" fill="#050505" stroke="#8aa8ff55" stroke-width="3"/><path d="M128 34 70 132l58 34 58-34z" fill="#8aa8ff"/><path d="M128 34v132l58-34z" fill="#c8d4ff"/><path d="M70 144l58 78 58-78-58 34z" fill="#627eea"/><path d="M128 222v-44l58-34z" fill="#a7b8ff"/></svg>
+            <h3>ETH / Ethereum</h3>
+            <p>Ativo central do ecossistema cripto e base do mercado on-chain.</p>
+          </div>
+          <div class="asset trx">
+            <svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="116" fill="#050505" stroke="#ff3f5f55" stroke-width="3"/><path d="M58 49 210 78 133 213z" fill="none" stroke="#ff3f5f" stroke-width="13" stroke-linejoin="round"/><path d="M58 49 121 112 210 78M121 112l12 101M58 49l75 164" fill="none" stroke="#ff94a7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>TRX / TRON</h3>
+            <p>Rede muito usada para USDT, liquidez operacional e movimentacao rapida.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="credibilidade">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Mesa privada para quem opera com responsabilidade.</h2>
+          <p>Cada operacao e conduzida com atencao a cotacao, rede, endereco, prazo e confirmacao.</p>
+        </div>
+        <div class="cred">
+          <div class="cred-card"><strong>R$ 50M+</strong><p>Volume acumulado em operacoes privadas e sob consulta.</p></div>
+          <div class="cred-card"><strong>60s</strong><p>Tempo medio de resposta para cotacoes e alinhamento inicial.</p></div>
+          <div class="cred-card"><strong>BRL</strong><p>Liquidez em reais para entrada e saida de cripto com discricao.</p></div>
+          <div class="cred-card"><strong>1:1</strong><p>Atendimento reservado, sem exposicao publica da operacao ou do cliente.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="manifesto">
+      <div class="wrap">
+        <div class="manifesto-wrap">
+          <div class="tag"><span class="dot"></span> Descentralizacao financeira</div>
+          <h2>Nao seja refem de bancos, limites artificiais e estruturas que decidem quando voce pode movimentar seu proprio dinheiro.</h2>
+          <p class="manifesto-lead">A MAX.P2P existe para quem quer mais autonomia sobre patrimonio, reserva e liquidez. O mercado cripto permite operar fora da dependencia total de instituicoes centralizadas, com acesso a ativos globais, liquidez em reais e escolha direta sobre onde manter valor, como receber e quando negociar.</p>
+          <div class="manifesto-grid">
+            <div class="manifesto-card"><strong>Mais controle sobre sua reserva</strong><p>USDT, BTC, XMR e outros ativos permitem estruturar liquidez sem depender apenas de horarios bancarios, travas internas ou burocracias que atrasam uma decisao importante.</p></div>
+            <div class="manifesto-card"><strong>Menos exposicao desnecessaria</strong><p>A mesa trabalha com comunicacao reservada, validacao objetiva e acompanhamento direto para reduzir ruido operacional em compras e vendas de maior valor.</p></div>
+            <div class="manifesto-card"><strong>Descentralizacao com responsabilidade</strong><p>Cripto entrega liberdade de custodia e mobilidade financeira. A operacao continua sendo conduzida com conferencia, criterio e respeito as regras aplicaveis.</p></div>
+          </div>
+          <p class="note">A proposta e autonomia, privacidade operacional e descentralizacao. Nao oferecemos promessa de invisibilidade absoluta nem orientacao para descumprir obrigacoes legais.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="depoimentos">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>O que operadores valorizam na MAX.P2P.</h2>
+          <p>Relatos anonimizados em formato de modelo. Substitua por depoimentos reais quando tiver autorizacao de uso.</p>
+        </div>
+        <div class="quote-grid">
+          <article class="quote"><small>relato modelo</small><p>"Eu precisava sair de uma posicao em USDT com rapidez, mas sem expor a operacao em varios canais. A mesa foi direta, passou cotacao clara e acompanhou ate a liquidacao em reais."</p><b>Cliente privado</b><span>Operacao em USDT / BRL</span></article>
+          <article class="quote"><small>relato modelo</small><p>"O diferencial foi a conferencia. Rede, endereco, valor e prazo ficaram claros antes de qualquer envio. Para valor alto, essa previsibilidade muda tudo."</p><b>Investidor OTC</b><span>Operacao em BTC</span></article>
+          <article class="quote"><small>relato modelo</small><p>"Buscava uma forma mais reservada de montar posicao em cripto. O atendimento foi objetivo, sem excesso de conversa e com foco total na execucao."</p><b>Cliente recorrente</b><span>Reserva em USDT e XMR</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="wrap">
+        <div class="cta">
+          <div>
+            <h2>Pronto para cotar sua proxima operacao?</h2>
+            <p>Envie o ativo, valor aproximado e se deseja comprar ou vender. A MAX.P2P retorna com cotacao, rede, prazo e condicoes para voce decidir com clareza.</p>
+            <p class="fine">Privacidade operacional nao significa invisibilidade absoluta. Pix e instituicoes financeiras podem manter registros. Operacoes sujeitas a disponibilidade, analise operacional e regras aplicaveis.</p>
+          </div>
+          <a class="btn" href="https://wa.me/5511926757765" target="_blank" rel="noopener">Chamar no privado</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 MAX.P2P. Operacoes P2P/OTC sob consulta.</div>
+  </footer>
+
+  <script>
+    const fmtBRL = new Intl.NumberFormat("pt-BR", {
+      style: "currency",
+      currency: "BRL",
+      minimumFractionDigits: 4,
+      maximumFractionDigits: 4
+    });
+    const fmtPct = new Intl.NumberFormat("pt-BR", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    function put(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    }
+
+    function setClass(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.className = value;
+    }
+
+    async function getDollar() {
+      const localFunction = "/.netlify/functions/usd";
+      const directApi = "https://economia.awesomeapi.com.br/json/last/USD-BRL";
+
+      try {
+        const res = await fetch(localFunction, { cache: "no-store" });
+        if (res.ok) return await res.json();
+      } catch (_) {}
+
+      const res = await fetch(directApi, { cache: "no-store" });
+      const data = await res.json();
+      const q = data.USDBRL;
+      return { ok: true, bid: q.bid, ask: q.ask, pct: q.pctChange, time: q.create_date };
+    }
+
+    async function refreshDollar() {
+      try {
+        const data = await getDollar();
+        if (!data.ok) throw new Error(data.error || "cotacao indisponivel");
+
+        const bid = Number(data.bid);
+        const ask = Number(data.ask);
+        const pct = Number(data.pct);
+
+        put("usdBid", fmtBRL.format(bid));
+        put("usdAsk", fmtBRL.format(ask));
+        put("usdPct", `${pct >= 0 ? "+" : ""}${fmtPct.format(pct)}%`);
+        setClass("usdPct", pct >= 0 ? "up" : "down");
+        put("usdMeta", `${data.time ? `Ultima atualizacao: ${data.time}` : "Cotacao online"} · atualiza a cada 60s`);
+      } catch (err) {
+        put("usdBid", "Cotacao indisponivel");
+        put("usdAsk", "--");
+        put("usdPct", "--");
+        put("usdMeta", "Nao foi possivel atualizar agora. Tentando novamente em 60s.");
+      }
+    }
+
+    refreshDollar();
+    setInterval(refreshDollar, 60000);
+  </script>
+</body>
+</html>
